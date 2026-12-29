@@ -19,6 +19,7 @@ function render() {
     $('#list').innerHTML = lessons.map(([,topic],i)=>
       '<a href="#'+(i+1)+'"><b>0'+(i+1)+'</b>'+topic+'<strong>'+(done.has(i+1)?'✓':'→')+'</strong></a>').join('');
     if ((spring || sql) && location.hash==='#setup') { $('#setup').open=true; $('#setup').scrollIntoView(); }
+    else if (location.hash==='#profile') document.getElementById('profile').scrollIntoView();
     else if (location.hash==='#lessons') $('#lessons').scrollIntoView();
     else window.scrollTo(0,0);
     return;
