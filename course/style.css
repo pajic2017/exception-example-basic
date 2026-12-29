@@ -35,3 +35,6 @@ aside{border-left:4px solid #df5127;background:#f4ecda;padding:16px 20px;margin:
 #feedback{font-weight:bold}
 [hidden]{display:none!important}
 @media(max-width:720px){#intro{flex-direction:column;padding:30px 0 0}svg{width:65%;max-width:280px}nav{gap:10px;font-size:12px}.brand{font-size:15px;gap:6px}h2{font-size:25px}label{font-size:12px}#intro p,#list a{font-size:17px}.go{padding:13px}.download{margin-left:8px}pre{font-size:13px;padding:12px}}
+[data-mysql] small,[data-mysql] #list b,[data-mysql] span,[data-mysql] a:hover:not(.go){color:#14686c}
+[data-mysql] aside{border-color:#19757b}
+@media(max-width:560px){header{flex-wrap:wrap;gap:12px}nav{width:100%;font-size:14px}h1{font-size:clamp(40px,13vw,58px)}}

@@ -39,3 +39,7 @@ After changing the Java files or sample data, run `sh web/build.sh` with JDK 11 
 ## Java Basics course
 
 [Open the course](https://pajic2017.github.io/exception-example-basic/). After editing lesson sources, run `python3 course/build.py` with JDK 11+ and commit the generated examples and ZIP.
+
+## MySQL Basics
+
+[Open the seven lessons](https://pajic2017.github.io/exception-example-basic/mysql/) or download [the SQL script](mysql/cafe.sql). Use a fresh practice connection to MySQL 8.4. To refresh the example outputs, run `python3 mysql/build.py practice_database` with a configured MySQL client and an existing practice database.
