@@ -35,3 +35,7 @@ Try replacing `unknown` with `5` and run again. The total should be 40.
 The GitHub Pages site in `docs/` uses CheerpJ 4.2 to run the same Java classes in your browser. The first run downloads a Java runtime from Leaning Technologies. The sample files are loaded into a temporary browser filesystem.
 
 After changing the Java files or sample data, run `sh web/build.sh` with JDK 11 or newer and commit the updated files in `docs/`. Publish from the `master` branch and `/ (root)` folder in Settings → Pages.
+
+## Java Basics course
+
+[Open the course](https://pajic2017.github.io/exception-example-basic/). After editing lesson sources, run `python3 course/build.py` with JDK 11+ and commit the generated examples and ZIP.

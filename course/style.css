@@ -1,0 +1,37 @@
+*{box-sizing:border-box}
+body{margin:auto;padding:0 5%;max-width:1220px;background:#faf8ef;color:#202622;font:17px/1.6 Arial,sans-serif}
+header,nav,.brand,.row,#intro,#list a{display:flex;align-items:center;justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid #bbbcb0;font-weight:bold}
+nav{gap:28px;font-size:15px}
+a{color:inherit}
+nav a,.brand,#list a,.go{text-decoration:none}
+.brand{gap:12px;font-size:20px;letter-spacing:-.7px}
+.brand b{background:#202622;color:#fff;padding:4px 8px;border-radius:7px;letter-spacing:-2px}
+#intro{padding:48px 0;gap:2%}
+svg{width:43%}
+small,#list b{font:700 13px monospace;letter-spacing:1px;color:#ad3617}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.1}
+h1{font-size:clamp(58px,8vw,106px);letter-spacing:-.065em;margin:14px 0}
+span,a:hover{color:#cd401d}
+#intro p{max-width:490px;font-size:20px;margin:0 0 26px;color:#454e47}
+.go,button{display:inline-block;font:600 16px Arial;cursor:pointer;border:1px solid #202622;padding:15px 21px;border-radius:7px;background:#202622;color:white}
+.go:hover,button:hover{background:#a73416;color:white}
+.download{margin-left:18px;font-weight:bold;font-size:15px}
+.signature{margin-top:30px;font-size:14px}
+em{display:block;font:italic bold 27px Georgia;letter-spacing:-1.4px}
+h2{font-size:36px;letter-spacing:-1px}
+.row{border-bottom:2px solid}
+label,footer{font-size:14px;color:#505750}
+#list a{padding:18px 4px;border-bottom:1px solid #ccccc0;gap:20px;font-size:20px;font-weight:bold}
+#list strong{margin-left:auto;font-size:16px}
+details,footer{margin:32px 0}
+summary{cursor:pointer;font-weight:bold}
+article{max-width:790px;margin:36px auto}
+article h1{font-size:clamp(37px,6vw,62px)}
+article small{display:block;margin-top:24px}
+pre{background:#202622;color:#fff8da;overflow:auto;padding:22px;border-radius:10px;font:15px/1.65 monospace}
+article button{margin:4px 5px 4px 0}
+aside{border-left:4px solid #df5127;background:#f4ecda;padding:16px 20px;margin:22px 0}
+#feedback{font-weight:bold}
+[hidden]{display:none!important}
+@media(max-width:720px){#intro{flex-direction:column;padding:30px 0 0}svg{width:65%;max-width:280px}nav{gap:10px;font-size:12px}.brand{font-size:15px;gap:6px}h2{font-size:25px}label{font-size:12px}#intro p,#list a{font-size:17px}.go{padding:13px}.download{margin-left:8px}pre{font-size:13px;padding:12px}}
