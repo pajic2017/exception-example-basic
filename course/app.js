@@ -1,5 +1,6 @@
 const sql = document.documentElement.hasAttribute('data-mysql');
-const progressKey = sql ? 'mysqlCafe' : 'javaCafe';
+const spring = document.documentElement.hasAttribute('data-spring');
+const progressKey = spring ? 'springCafe' : sql ? 'mysqlCafe' : 'javaCafe';
 const $ = selector => document.querySelector(selector);
 const done = new Set();
 try {
@@ -17,7 +18,7 @@ function render() {
     $('#progress').textContent = done.size+' of 7 complete';
     $('#list').innerHTML = lessons.map(([,topic],i)=>
       '<a href="#'+(i+1)+'"><b>0'+(i+1)+'</b>'+topic+'<strong>'+(done.has(i+1)?'✓':'→')+'</strong></a>').join('');
-    if (sql && location.hash==='#setup') { $('#setup').open=true; $('#setup').scrollIntoView(); }
+    if ((spring || sql) && location.hash==='#setup') { $('#setup').open=true; $('#setup').scrollIntoView(); }
     else if (location.hash==='#lessons') $('#lessons').scrollIntoView();
     else window.scrollTo(0,0);
     return;
@@ -28,15 +29,15 @@ function render() {
     <a href="#lessons">← Course outline</a>
     <small>LESSON 0${n} / 07</small><h1>${title}</h1>
     <p>${explanation}</p>
-    ${sql ? '<a download href="cafe.sql">Download setup and all queries ↓</a>' : `<a download href="course/${name}.java">Download ${name}.java ↓</a>`}
+    ${spring ? '<a download href="CafeAPI.zip">Download café API ↓</a>' : sql ? '<a download href="cafe.sql">Download setup and all queries ↓</a>' : `<a download href="course/${name}.java">Download ${name}.java ↓</a>`}
     <pre id="code"></pre>
     <details><summary>Predict the output, then check it</summary><pre id="out"></pre></details>
     <aside><b>Try it yourself</b><p>${exercise}</p>
-    ${sql ? 'Use the temporary tables from lesson 1 in the same MySQL connection. <a href="#setup">Setup instructions</a>' : `Save your changes and run <code>java ${name}.java</code> in the file’s folder with JDK 11 or newer.`}</aside>
+    ${spring ? '<a href="#setup">Local setup instructions</a>' : sql ? 'Use the temporary tables from lesson 1 in the same MySQL connection. <a href="#setup">Setup instructions</a>' : `Save your changes and run <code>java ${name}.java</code> in the file’s folder with JDK 11 or newer.`}</aside>
     <h3>Quick check</h3><p id="question"></p>
     <div id="answers"></div><p role="status" id="feedback"></p>
     <a class="go" href="#${n===7?'lessons':n+1}">${n===7?'Review course':'Next lesson'} →</a>
-    ${n===7 && !sql?'<p><a href="docs/">Run the exception and file-reading lab ↗</a></p>':''}`;
+    ${n===7 && !sql && !spring?'<p><a href="docs/">Run the exception and file-reading lab ↗</a></p>':''}`;
   $('#code').textContent=code;
   $('#out').textContent=output;
   $('#question').textContent=question;

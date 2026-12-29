@@ -38,3 +38,8 @@ aside{border-left:4px solid #df5127;background:#f4ecda;padding:16px 20px;margin:
 [data-mysql] small,[data-mysql] #list b,[data-mysql] span,[data-mysql] a:hover:not(.go){color:#14686c}
 [data-mysql] aside{border-color:#19757b}
 @media(max-width:560px){header{flex-wrap:wrap;gap:12px}nav{width:100%;font-size:14px}h1{font-size:clamp(40px,13vw,58px)}}
+[data-spring] small,[data-spring] #list b,[data-spring] span,[data-spring] a:hover:not(.go){color:#38652c}
+[data-spring] aside{border-color:#477833}
+[data-spring] #intro h1{font-size:clamp(46px,7vw,86px)}
+#intro>div{min-width:0}
+@media(max-width:820px){header,nav{flex-wrap:wrap;gap:12px}nav{font-size:14px}}
