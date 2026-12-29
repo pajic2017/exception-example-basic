@@ -29,3 +29,9 @@ java FileReadingExamples.java
 4. `Files.readAllLines` loads [numbers.txt](samples/numbers.txt) into a list. The loop skips `unknown` and adds 10 and 25 to get 35.
 
 Try replacing `unknown` with `5` and run again. The total should be 40.
+
+## Browser version
+
+The GitHub Pages site in `docs/` uses CheerpJ 4.2 to run the same Java classes in your browser. The first run downloads a Java runtime from Leaning Technologies. The sample files are loaded into a temporary browser filesystem.
+
+After changing the Java files or sample data, run `sh web/build.sh` with JDK 11 or newer and commit the updated files in `docs/`. Publish from the `master` branch and `/docs` folder in Settings → Pages.

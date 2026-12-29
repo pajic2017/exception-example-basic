@@ -6,13 +6,14 @@ import java.nio.file.Path;
 
 public class FileReadingExamples {
     public static void main(String[] args) {
-        Path fruit = Path.of("samples", "fruit.txt");
+        Path samples = Path.of(args.length == 0 ? "samples" : args[0]);
+        Path fruit = samples.resolve("fruit.txt");
 
         System.out.println("1. Read a small file as one string");
         printFile(fruit);
 
         System.out.println("2. Handle a missing file");
-        printFile(Path.of("samples", "missing.txt"));
+        printFile(samples.resolve("missing.txt"));
 
         System.out.println("3. Read one line at a time");
         // Try-with-resources closes the reader even if reading fails.
@@ -30,7 +31,7 @@ public class FileReadingExamples {
 
         System.out.println("4. Add numbers and skip invalid lines");
         try {
-            int total = sumNumbers(Path.of("samples", "numbers.txt"));
+            int total = sumNumbers(samples.resolve("numbers.txt"));
             System.out.println("Total = " + total);
         } catch (IOException e) {
             System.out.println("Could not read numbers. " + e.getMessage());

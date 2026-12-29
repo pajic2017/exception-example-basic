@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Java exception lab</title>
+<style>
+body{background:#f6f5ef;color:#192e30;font:17px/1.5 system-ui;margin:0 auto;padding:5vh 5%;max-width:890px}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #b8c4be;padding-bottom:18px;font: bold 15px monospace}
+a{color:#006c60}h1{font-size:clamp(36px,6vw,66px);letter-spacing:-.055em;line-height:1.05;margin-bottom:14px}
+button{background:transparent;color:inherit;border:0;padding:12px;font:bold 16px system-ui;cursor:pointer}
+[aria-pressed=true]{border-bottom:3px solid #00836e}
+#run{background:#006c60;color:white;border-radius:8px;padding:12px 24px}
+nav{margin:32px 0 15px}pre{background:#14292e;color:#bdf6de;padding:24px;min-height:210px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.65 monospace}
+footer{font-size:14px}button:disabled{opacity:.6}
+</style>
+<header>☕ JAVA / 01 <a href="https://github.com/pajic2017/exception-example-basic">GitHub ↗</a></header>
+<h1>Java exception lab</h1>
+<p>Choose a program and run it to see how Java handles errors and keeps going.</p>
+<nav><div><button aria-pressed="true">Exceptions · 9</button><button aria-pressed="false">File reading · 4</button></div><button id="run">▶ Run Java</button></nav>
+<pre aria-live="polite"></pre>
+<footer><a id="source">View Java source ↗</a><span>Runs in your browser with CheerpJ</span></footer>
+<script src="https://cjrtnc.leaningtech.com/4.2/loader.js"></script>
+<script>
+const buttons = document.querySelectorAll('button'), output = document.querySelector('pre');
+const base = '/app' + new URL('.',location.href).pathname;
+let selected, runtime;
+function select(i) {
+  selected=i;
+  buttons[0].setAttribute('aria-pressed',i===0);
+  buttons[1].setAttribute('aria-pressed',i===1);
+  const name=i?'FileReadingExamples':'ExceptionExamples';
+  document.querySelector('#source').href='https://github.com/pajic2017/exception-example-basic/blob/master/'+name+'.java';
+  output.textContent='$ java '+name+'.java\n\nReady to run.';
+}
+select(0);
+buttons[0].onclick=()=>select(0);
+buttons[1].onclick=()=>select(1);
+async function start(){
+  await cheerpjInit({version:11});
+  for (const name of ['fruit.txt','numbers.txt']) {
+    const response=await fetch('samples/'+name);
+    if (!response.ok) throw new Error(name);
+    cheerpjAddStringFile('/str/'+name,new Uint8Array(await response.arrayBuffer()));
+  }
+  const lib=await cheerpjRunLibrary(base+'examples.jar');
+  return await lib.BrowserDemo;
+}
+buttons[2].onclick=async()=>{
+  buttons.forEach(b=>b.disabled=true);
+  output.textContent=runtime?'Running…':'Loading Java for the first run…';
+  try {
+    runtime ||= start();
+    const demo=await runtime;
+    output.textContent=await demo.run(selected===1,'/str');
+  } catch(error) {
+    console.error(error);
+    output.textContent='Java could not start. Reload to retry or use the local instructions on GitHub.';
+  } finally {buttons.forEach(b=>b.disabled=false)}
+};
+</script>
+</html>
