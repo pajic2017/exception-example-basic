@@ -14,3 +14,18 @@ No input is required. Each example catches its own exception so the program can 
 - Example 9 uses try-with-resources to close a Scanner automatically.
 
 Try changing `withdraw(50, 80)` to `withdraw(50, 20)` in Example 8. Run the program again to see the remaining balance instead of the insufficient funds message.
+
+## Reading files
+
+Run the four file examples from the repository root with JDK 11 or newer.
+
+```sh
+java FileReadingExamples.java
+```
+
+1. `Files.readString` reads all of [fruit.txt](samples/fruit.txt) into one string.
+2. The program deliberately opens a missing file to demonstrate `NoSuchFileException`.
+3. `BufferedReader` reads and numbers one line at a time, which also works well for large files.
+4. `Files.readAllLines` loads [numbers.txt](samples/numbers.txt) into a list. The loop skips `unknown` and adds 10 and 25 to get 35.
+
+Try replacing `unknown` with `5` and run again. The total should be 40.
